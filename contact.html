@@ -20,38 +20,7 @@
   <!-- ============================================
        NAVIGATION
        ============================================ -->
-  <nav class="navbar">
-    <div class="nav-container">
-
-      <a href="index.html" class="nav-brand">
-        <img src="assets/img/0A824CF5-811C-43F0-B132-735D2DDA64D2.jpg" alt="DerMech Solution Logo" class="nav-logo">
-        <span class="nav-brand-text" data-en="DerMech Solution" data-de="DerMech Solution" data-zh="德機智造">DerMech Solution</span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="index.html" data-en="Home" data-de="Startseite" data-zh="首頁">Home</a></li>
-        <li><a href="about.html" data-en="About" data-de="Über uns" data-zh="關於我們">About</a></li>
-        <li><a href="services.html" data-en="Services" data-de="Leistungen" data-zh="服務項目">Services</a></li>
-        <li><a href="industries.html" data-en="Industries" data-de="Branchen" data-zh="服務產業">Industries</a></li>
-        <li><a href="standards.html" data-en="Standards" data-de="Standards" data-zh="工程標準">Standards</a></li>
-        <li><a href="resources.html" data-en="Resources" data-de="Ressourcen" data-zh="資源中心">Resources</a></li>
-        <li><a href="contact.html" data-en="Contact" data-de="Kontakt" data-zh="聯絡我們">Contact</a></li>
-        <li class="nav-lang-mobile">
-          <button id="langToggleMobile" class="btn-lang btn-lang-mobile">EN | DE | 中</button>
-        </li>
-      </ul>
-
-      <div class="nav-right">
-        <button class="lang-toggle btn-lang btn-lang-desktop" id="langToggle">EN | DE | 中</button>
-        <button id="navHamburger" class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-
-    </div>
-  </nav>
+  <header id="site-header"></header>
 
   <!-- ============================================
        SECTION 1: PAGE HERO
@@ -154,7 +123,7 @@
 
             <div class="form-group">
               <label for="subject" data-en="Subject" data-de="Betreff" data-zh="主旨">Subject</label>
-              <input type="text" id="subject" name="subject" data-en="e.g. Automation project inquiry, CE certification question..." data-zh="例如：自動化專案詢問、CE 認證問題..." placeholder="e.g. Automation project inquiry, CE certification question...">
+              <input type="text" id="subject" name="subject" data-en="e.g. Automation project inquiry, CE certification question..." data-de="z. B. Anfrage zu einem Automatisierungsprojekt, CE-Frage..." data-zh="例如：自動化專案詢問、CE 認證問題..." placeholder="e.g. Automation project inquiry, CE certification question...">
             </div>
 
             <div class="form-group">
@@ -162,7 +131,7 @@
               <textarea id="message" name="message" rows="5" required placeholder="Describe your project, challenges, and objectives. Include any relevant details."></textarea>
             </div>
             
-            <button type="button" id="send-btn" class="btn btn-primary" style="width: 100%; padding: 1rem 2rem; font-size: 1rem;" data-en="Send Message" data-de="Nachricht senden" data-zh="送出訊息">Send Message</button>
+            <button type="submit" id="send-btn" class="btn btn-primary" style="width: 100%; padding: 1rem 2rem; font-size: 1rem;" data-en="Send Message" data-de="Nachricht senden" data-zh="送出訊息">Send Message</button>
             <div id="form-feedback" style="display:none; margin-top: 1rem; padding: 1rem; text-align: center; font-family: var(--font-mono); font-size: 0.875rem;"></div>
           </form>
         </div>
@@ -173,106 +142,10 @@
   <!-- ============================================
        FOOTER
        ============================================ -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <p class="footer-brand" data-en="DerMech Solution" data-de="DerMech Solution" data-zh="德機智造">DerMech Solution</p>
-          <p data-en="Engineering Beyond Boundaries" data-de="Ingenieurskunst ohne Grenzen" data-zh="超越邊界的工程力量">Engineering Beyond Boundaries</p>
-          <p class="footer-tagline" data-en="German Engineering × Taiwanese Innovation" data-de="Deutsche Ingenieurskunst × Taiwanesische Innovation" data-zh="德國工程 × 台灣創新">German Engineering × Taiwanese Innovation</p>
-        </div>
-        <nav>
-          <ul class="footer-links">
-            <li><a href="index.html" data-en="Home" data-de="Startseite" data-zh="首頁">Home</a></li>
-            <li><a href="about.html" data-en="About" data-de="Über uns" data-zh="關於">About</a></li>
-            <li><a href="services.html" data-en="Services" data-de="Leistungen" data-zh="服務">Services</a></li>
-            <li><a href="industries.html" data-en="Industries" data-de="Branchen" data-zh="產業">Industries</a></li>
-            <li><a href="standards.html" data-en="Standards" data-de="Standards" data-zh="標準">Standards</a></li>
-            <li><a href="resources.html" data-en="Resources" data-de="Ressourcen" data-zh="資源中心">Resources</a></li>
-            <li><a href="contact.html" data-en="Contact" data-de="Kontakt" data-zh="聯繫">Contact</a></li>
-          </ul>
-        </nav>
-        <div>
-          <p class="caption" data-en="LEGAL" data-de="RECHTLICHES" data-zh="法律">LEGAL</p>
-          <ul style="list-style: none; margin-top: 1rem;">
-            <li><a href="legal.html" data-en="Legal Notice" data-de="Impressum" data-zh="法律聲明">Legal Notice</a></li>
-            <li><a href="privacy.html" data-en="Privacy Policy" data-de="Datenschutz" data-zh="隱私權政策">Privacy Policy</a></li>
-            <li><a href="terms.html" data-en="Terms & Conditions" data-de="AGB" data-zh="條款與條件">Terms & Conditions</a></li>
-            <li><a href="cookies.html" data-en="Cookie Policy" data-de="Cookie-Richtlinie" data-zh="Cookie 政策">Cookie Policy</a></li>
-            <li><a href="faq.html" data-en="FAQ" data-de="FAQ" data-zh="常見問題">FAQ</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="copyright" data-en="© 2024 DerMech Solution. All rights reserved." data-de="© 2024 DerMech Solution. Alle Rechte vorbehalten." data-zh="© 2024 德機智造 版權所有">© 2024 DerMech Solution. All rights reserved.</div>
-    </div>
-  </footer>
+  <footer id="site-footer"></footer>
 
   <!-- JS -->
   <script src="assets/js/main.js"></script>
-
-  <script>
-    document.getElementById('send-btn').addEventListener('click', function() {
-      const name = document.getElementById('name').value.trim();
-      const company = document.getElementById('company').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const service = document.getElementById('service').value;
-      const subject = document.getElementById('subject').value.trim();
-      const message = document.getElementById('message').value.trim();
-      const feedback = document.getElementById('form-feedback');
-      const btn = document.getElementById('send-btn');
-
-      if (!name || !email || !message) {
-        feedback.style.display = 'block';
-        feedback.style.color = 'var(--color-error, #ff4444)';
-        feedback.style.border = '1px solid var(--color-error, #ff4444)';
-        feedback.textContent = 'Please fill in Name, Email and Message.';
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-      feedback.style.display = 'none';
-
-      const formData = new FormData();
-      formData.append('name', name);
-      formData.append('company', company);
-      formData.append('email', email);
-      formData.append('service', service);
-      formData.append('subject', subject || 'New inquiry from dermech-etc.com');
-      formData.append('message', message);
-
-      fetch('mail.php', {
-        method: 'POST',
-        body: formData
-      })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success) {
-          feedback.style.display = 'block';
-          feedback.style.color = 'var(--color-accent)';
-          feedback.style.border = '1px solid var(--color-accent)';
-          feedback.textContent = 'Message sent successfully. Your response arrangements will be confirmed.';
-          document.getElementById('name').value = '';
-          document.getElementById('company').value = '';
-          document.getElementById('email').value = '';
-          document.getElementById('service').value = '';
-          document.getElementById('subject').value = '';
-          document.getElementById('message').value = '';
-          btn.textContent = 'Message Sent';
-        } else {
-          throw new Error(data.message);
-        }
-      })
-      .catch(err => {
-        feedback.style.display = 'block';
-        feedback.style.color = 'var(--color-error, #ff4444)';
-        feedback.style.border = '1px solid var(--color-error, #ff4444)';
-        feedback.textContent = 'Failed to send. Please email us directly at info@dermech-etc.com';
-        btn.disabled = false;
-        btn.textContent = 'Send Message';
-      });
-    });
-  </script>
 
 </body>
 </html>

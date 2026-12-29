@@ -181,6 +181,21 @@ Die folgenden Angaben sind erforderlich, aber noch nicht belegt. Keine davon wur
 - Intern festgelegte Bearbeitungsfrist für DSGVO-Anfragen
 - Kontaktdaten für Datenschutzanfragen
 
+## Phase 3 status
+
+- Shared navigation and footer markup is generated once by `assets/js/main.js`;
+  public HTML pages use `#site-header` and `#site-footer` placeholders.
+- Shared UI text uses the same runtime language switch as page-specific
+  `data-en` / `data-de` / `data-zh` attributes.
+- The contact form now has one submission implementation in `assets/js/main.js`
+  and submits to `mail.php` through `fetch`.
+- Remaining incomplete trilingual attribute sets in the audited top-level pages
+  have been completed.
+- The duplicate `image/` asset directory, `about_/about.html`, and obsolete
+  `_seo_helper.py` have been removed.
+- Live production behavior, PHP mail delivery, browser rendering, and
+  deployment remain outside the repository-only structural validation.
+
 ## Phase 1 exit criteria
 
 Phase 1 is complete when this status document is reviewed and P0 content and legal placeholders are assigned verified owners. No website code changes are required for Phase 1.

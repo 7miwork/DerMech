@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Phase 3 - Structure
+
+- Added shared navigation and footer rendering in `assets/js/main.js`.
+- Replaced repeated page-level navigation and footer markup with `#site-header`
+  and `#site-footer` placeholders across public HTML pages.
+- Consolidated the contact form into the shared JavaScript submission path.
+- Added mobile-menu state synchronization for `aria-expanded` and focus return
+  on Escape.
+- Completed remaining incomplete EN/DE/zh-Hant attribute sets in legal pages.
+- Removed the unused `_seo_helper.py`, the duplicate `image/` asset directory,
+  and the incomplete `about_/about.html` duplicate.
+
 ### Phase 2 - Governance
 
 - Added repository guidance in `AGENTS.md`.

@@ -15,7 +15,7 @@ DerMech is a dependency-free static website. Browser pages are plain HTML files,
 
 - `*.html` - public pages
 - `assets/css/style.css` - shared presentation
-- `assets/js/main.js` - navigation, language switching, reveal behavior, and form helpers
+- `assets/js/main.js` - shared chrome, navigation, language switching, reveal behavior, and form submission
 - `assets/img/` - primary image assets
 - `mail.php` - contact form email endpoint
 - `robots.txt` - crawler directives
@@ -29,20 +29,24 @@ DerMech is a dependency-free static website. Browser pages are plain HTML files,
 Each page contains:
 
 1. Document metadata
-2. Shared navigation
+2. A shared-navigation placeholder (`#site-header`)
 3. Page content
-4. Footer
+4. A shared-footer placeholder (`#site-footer`)
 5. Shared JavaScript
 
 ## Language model
 
-The current implementation uses trilingual attributes:
+The implementation uses one shared runtime language switch:
 
 - `data-en`
 - `data-de`
 - `data-zh`
 
-JavaScript switches visible text at runtime and sets `lang="en"`, `lang="de"`, or `lang="zh-Hant"`. Future phases should consolidate duplicated translation strings without introducing a framework.
+Shared navigation and footer strings are rendered from `assets/js/main.js`, the
+single source for shared site-chrome translations. Page-specific text continues
+to use the same `data-en` / `data-de` / `data-zh` attribute model and is switched
+by the same runtime function. JavaScript sets `lang="en"`, `lang="de"`, or
+`lang="zh-Hant"` and persists the selection as `dermech-lang`.
 
 ## Portfolio model
 

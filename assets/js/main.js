@@ -3,6 +3,126 @@
 (function() {
   'use strict';
 
+  const sharedTranslations = {
+    en: {
+      home: 'Home',
+      about: 'About',
+      services: 'Services',
+      industries: 'Industries',
+      standards: 'Standards',
+      resources: 'Resources',
+      contact: 'Contact',
+      legal: 'Legal',
+      legalNotice: 'Legal Notice',
+      privacy: 'Privacy Policy',
+      terms: 'Terms & Conditions',
+      cookies: 'Cookie Policy',
+      faq: 'FAQ',
+      copyright: '© 2024 DerMech Solution. All rights reserved.'
+    },
+    de: {
+      home: 'Startseite',
+      about: 'Über uns',
+      services: 'Leistungen',
+      industries: 'Branchen',
+      standards: 'Normen',
+      resources: 'Ressourcen',
+      contact: 'Kontakt',
+      legal: 'Rechtliches',
+      legalNotice: 'Impressum',
+      privacy: 'Datenschutzerklärung',
+      terms: 'AGB',
+      cookies: 'Cookie-Richtlinie',
+      faq: 'FAQ',
+      copyright: '© 2024 DerMech Solution. Alle Rechte vorbehalten.'
+    },
+    zh: {
+      home: '首頁',
+      about: '關於我們',
+      services: '服務項目',
+      industries: '服務產業',
+      standards: '工程標準',
+      resources: '資源中心',
+      contact: '聯絡我們',
+      legal: '法律',
+      legalNotice: '法律聲明',
+      privacy: '隱私權政策',
+      terms: '條款與條件',
+      cookies: 'Cookie 政策',
+      faq: '常見問題',
+      copyright: '© 2024 德機智造 版權所有'
+    }
+  };
+
+  function renderSharedChrome() {
+    const header = document.getElementById('site-header');
+    if (header) {
+      header.innerHTML = `
+        <nav class="navbar" aria-label="Primary navigation">
+          <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+              <img src="assets/img/0A824CF5-811C-43F0-B132-735D2DDA64D2.jpg" alt="DerMech Solution Logo" class="nav-logo">
+              <span class="nav-brand-text">DerMech Solution</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+              <li><a href="index.html" data-i18n="home">Home</a></li>
+              <li><a href="about.html" data-i18n="about">About</a></li>
+              <li><a href="services.html" data-i18n="services">Services</a></li>
+              <li><a href="industries.html" data-i18n="industries">Industries</a></li>
+              <li><a href="standards.html" data-i18n="standards">Standards</a></li>
+              <li><a href="resources.html" data-i18n="resources">Resources</a></li>
+              <li><a href="contact.html" data-i18n="contact">Contact</a></li>
+              <li class="nav-lang-mobile"><button id="langToggleMobile" class="btn-lang btn-lang-mobile" type="button">EN | DE | 中</button></li>
+            </ul>
+            <div class="nav-right">
+              <button class="lang-toggle btn-lang btn-lang-desktop" id="langToggle" type="button" aria-label="Change language">EN | DE | 中</button>
+              <button id="navHamburger" class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks" type="button">
+                <span></span><span></span><span></span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      `;
+    }
+
+    const footer = document.getElementById('site-footer');
+    if (footer) {
+      footer.innerHTML = `
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <p class="footer-brand">DerMech Solution</p>
+              <p data-en="Engineering Beyond Boundaries" data-de="Ingenieurskunst ohne Grenzen" data-zh="超越邊界的工程力量">Engineering Beyond Boundaries</p>
+              <p class="footer-tagline" data-en="German Engineering × Taiwanese Innovation" data-de="Deutsche Ingenieurskunst × Taiwanesische Innovation" data-zh="德國工程 × 台灣創新">German Engineering × Taiwanese Innovation</p>
+            </div>
+            <nav aria-label="Footer navigation">
+              <ul class="footer-links">
+                <li><a href="index.html" data-i18n="home">Home</a></li>
+                <li><a href="about.html" data-i18n="about">About</a></li>
+                <li><a href="services.html" data-i18n="services">Services</a></li>
+                <li><a href="industries.html" data-i18n="industries">Industries</a></li>
+                <li><a href="standards.html" data-i18n="standards">Standards</a></li>
+                <li><a href="resources.html" data-i18n="resources">Resources</a></li>
+                <li><a href="contact.html" data-i18n="contact">Contact</a></li>
+              </ul>
+            </nav>
+            <div>
+              <p class="caption" data-i18n="legal">LEGAL</p>
+              <ul style="list-style: none; margin-top: 1rem;">
+                <li><a href="legal.html" data-i18n="legalNotice">Legal Notice</a></li>
+                <li><a href="privacy.html" data-i18n="privacy">Privacy Policy</a></li>
+                <li><a href="terms.html" data-i18n="terms">Terms &amp; Conditions</a></li>
+                <li><a href="cookies.html" data-i18n="cookies">Cookie Policy</a></li>
+                <li><a href="faq.html" data-i18n="faq">FAQ</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="copyright" data-i18n="copyright">© 2024 DerMech Solution. All rights reserved.</div>
+        </div>
+      `;
+    }
+  }
+
   // ============================================
   // 1. STICKY NAV SCROLL EFFECT
   // ============================================
@@ -65,6 +185,13 @@
       if (toggleMobile) {
         toggleMobile.textContent = buttonTexts[lang];
       }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (sharedTranslations[lang] && sharedTranslations[lang][key]) {
+          el.textContent = sharedTranslations[lang][key];
+        }
+      });
 
       // Swap all trilingual text nodes
       document.querySelectorAll('[data-en][data-de][data-zh]').forEach(el => {
@@ -167,24 +294,28 @@
 
     if (!hamburger || !navLinks) return;
 
+    const setMenuState = (open) => {
+      navLinks.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
     hamburger.addEventListener('click', function() {
-      navLinks.classList.toggle('open');
-      document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+      setMenuState(!navLinks.classList.contains('open'));
     });
 
     // Close on link click
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', function() {
-        navLinks.classList.remove('open');
-        document.body.style.overflow = '';
+        setMenuState(false);
       });
     });
 
     // Close on escape key
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-        navLinks.classList.remove('open');
-        document.body.style.overflow = '';
+        setMenuState(false);
+        hamburger.focus();
       }
     });
   }
@@ -224,25 +355,40 @@
 
       if (hasError) return;
 
-      // Show success state
-      const formHtml = form.innerHTML;
-      form.innerHTML = `
-        <div class="form-success reveal visible">
-          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 1.5rem; color: var(--color-accent);">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-          <h3 data-en="Message Sent" data-de="Nachricht gesendet" data-zh="訊息已送出">Message Sent</h3>
-          <p data-en="Thank you for your inquiry. Response arrangements will be confirmed." data-de="Vielen Dank für Ihre Anfrage. Die Antwortvereinbarung wird bestätigt." data-zh="感謝您的詢問。回覆安排將另行確認。">Thank you for your inquiry. Response arrangements will be confirmed.</p>
-        </div>
-      `;
-      
-      // Re-initialize language for new elements
-      const savedLang = localStorage.getItem('dermech-lang') || 'en';
-      document.documentElement.classList.toggle('lang-zh', savedLang === 'zh');
-      document.documentElement.classList.toggle('lang-de', savedLang === 'de');
-      form.querySelectorAll('[data-en][data-de][data-zh]').forEach(el => {
-        const text = savedLang === 'zh' ? el.dataset.zh : (savedLang === 'de' ? el.dataset.de : el.dataset.en);
-        el.textContent = text;
+      const feedback = document.getElementById('form-feedback');
+      const submitButton = document.getElementById('send-btn');
+      const formData = new FormData(form);
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+      feedback.style.display = 'none';
+
+      fetch('mail.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json().then(data => ({ ok: response.ok, data })))
+      .then(result => {
+        if (!result.ok || !result.data.success) {
+          throw new Error(result.data.message || 'Failed to send');
+        }
+        feedback.style.display = 'block';
+        feedback.style.color = 'var(--color-accent)';
+        feedback.style.border = '1px solid var(--color-accent)';
+        feedback.textContent = 'Message sent successfully. Your response arrangements will be confirmed.';
+        feedback.setAttribute('role', 'status');
+        feedback.setAttribute('aria-live', 'polite');
+        form.reset();
+        submitButton.textContent = 'Message Sent';
+      })
+      .catch(() => {
+        feedback.style.display = 'block';
+        feedback.style.color = 'var(--color-error, #ff4444)';
+        feedback.style.border = '1px solid var(--color-error, #ff4444)';
+        feedback.textContent = 'Failed to send. Please email us directly at info@dermech-etc.com';
+        feedback.setAttribute('role', 'alert');
+        feedback.setAttribute('aria-live', 'assertive');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send Message';
       });
     });
 
@@ -261,6 +407,7 @@
   // INIT ALL
   // ============================================
   document.addEventListener('DOMContentLoaded', function() {
+    renderSharedChrome();
     initStickyNav();
     initLanguageToggle();
     initActiveNav();
