@@ -232,7 +232,7 @@
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
           <h3 data-en="Message Sent" data-de="Nachricht gesendet" data-zh="訊息已送出">Message Sent</h3>
-          <p data-en="Thank you for your inquiry. We will respond within 24 business hours." data-de="Vielen Dank für Ihre Anfrage. Wir werden innerhalb von 24 Geschäftsstunden antworten." data-zh="感謝您的詢問。我們將在24個工作小時內回覆。">Thank you for your inquiry. We will respond within 24 business hours.</p>
+          <p data-en="Thank you for your inquiry. Response arrangements will be confirmed." data-de="Vielen Dank für Ihre Anfrage. Die Antwortvereinbarung wird bestätigt." data-zh="感謝您的詢問。回覆安排將另行確認。">Thank you for your inquiry. Response arrangements will be confirmed.</p>
         </div>
       `;
       

@@ -5,7 +5,7 @@
 - **Audit scope:** Repository structure, static HTML/CSS/JavaScript, SEO metadata, language implementation, links, assets, responsiveness indicators, and deployment evidence.
 - **Phase:** 1 - Audit only. No website code was changed.
 - **Safe assumptions:** The repository is the source of truth for implementation and deployment evidence. The live domain and Notion page could not be accessed because DNS resolution failed in the audit environment.
-- **Notion:** `https://app.notion.com/9bdac39af03f418e847073a912b8d25d` could not be reached. No brand, CV, portfolio, confidentiality, architecture, or roadmap information was invented or imported.
+- **Notion:** Could not be reached in the audit environment. No brand, CV, portfolio, confidentiality, architecture, or roadmap information was invented or imported.
 - **External live-site verification:** Not completed; the live domain reported DNS resolution failure. Local static-server HTTP checks passed, but they do not verify production hosting or DNS.
 
 ## Executive summary
@@ -25,10 +25,10 @@ The repository is a dependency-free static HTML/CSS/JavaScript site with 13 top-
 
 | ID | Priority | Finding | Evidence / impact | Recommended action |
 |---|---|---|---|---|
-| P0-01 | P0 | Case studies may expose confidential or unverified project claims | `case-studies.html` names customer sectors and claims compliance, cost reduction, cycle time, payback, contracts, and supplier qualification. This conflicts with the instruction to publish independent demonstration concepts only. | Remove or clearly relabel all customer narratives. Replace with DM-ENG/DM-AUT/DM-SYS concepts; do not add employer/customer/spec/metric claims without evidence. |
-| P0-02 | P0 | Legal notice and privacy page contain placeholders | `legal.html` and `privacy.html` include `[PLACEHOLDER]` company, address, HRB, tax ID, managing-director, and court fields. | Complete only from verified public/legal information or remove unresolved fields. Do not publish invented data. |
-| P0-03 | P0 | Privacy/cookie claims are unsupported or potentially inaccurate | Pages make claims about Google Analytics, 26-month retention, 36-month form retention, server-log retention, GDPR safeguards, and cookie names. | Validate actual scripts and consent behavior. Add only exact, implemented tracking and retention details. |
-| P0-04 | P0 | Profile positioning conflicts with repository evidence | `index.html` and `about.html` describe a German team, 2024 founding, multinational employers, and several sectors in ways that do not match the requested Michael Lison profile. | Rewrite to the supplied Michael Lison profile and 20+ years scope without invented employers or results. |
+| P0-01 | P0 | Customer project claims removed | `case-studies.html` previously contained customer sectors and unverified metrics. It now lists only the nine explicitly identified independent demonstration concepts and no customer claims or performance numbers. | Keep future portfolio entries clearly labelled as independent concepts until verified project authorization exists. |
+| P0-02 | P0 | Legal notice and privacy page contain placeholders | `legal.html` and `privacy.html` include unresolved legal fields. | Do not add these fields until the owner provides verified values; the required input is listed below. |
+| P0-03 | P0 | Unverified analytics, retention, and cookie claims removed | The repository did not verify Google Analytics, hosting retention, consent, or the previously named cookies. Unsupported values have been removed or marked for verification. | Add only exact production configuration and retention details confirmed by the owner/provider. |
+| P0-04 | P0 | Profile positioning conflicts with repository evidence | `index.html` and `about.html` previously described a team, founding date, employers, and sectors inconsistently. | The supplied Michael Lison profile and 20+ years scope are now used without employer or result claims. |
 
 ### P1 - High priority for structure, SEO, and maintainability
 
@@ -149,6 +149,37 @@ The following checks were actually run:
 - The live domain could not be browser-tested for DNS, TLS, redirects, headers, or visual responsiveness.
 - Browser automation was not used for visual, keyboard, or accessibility testing in this phase.
 - A repository owner must approve replacement of unsupported customer claims and provide verified legal/profile data.
+
+## Angaben benötigt für Impressum und Datenschutz
+
+Die folgenden Angaben sind erforderlich, aber noch nicht belegt. Keine davon wurde ergänzt oder erfunden:
+
+### Impressum
+- Vollständiger, öffentlich verwendbarer Name des Verantwortlichen oder Unternehmens
+- Rechtsform
+- Handelsregistergericht
+- Handelsregisternummer / HRB
+- Umsatzsteuer-Identifikationsnummer
+- Vollständige Anschrift: Straße, Hausnummer, Postleitzahl, Ort, Land
+- Name der vertretungsberechtigten Person
+- Funktion der vertretungsberechtigten Person
+- Telefonnummer, falls eine solche veröffentlicht werden soll
+- Zuständige Berufskammer oder Aufsichtsbehörde, sofern anwendbar
+- Berufsausübungsregelungen oder -bezeichnung, sofern anwendbar
+- Zuständiges Gericht, sofern für AGB ein Gerichtsstand angegeben werden soll
+
+### Datenschutz
+- Verantwortlicher / Name und Anschrift des Datenschutzbeauftragten, falls vorhanden
+- Tatsächlicher Hosting-Anbieter
+- Server-Standort / Region und tatsächliche Log-Retention
+- Tatsächlich eingesetzte Analyse-, Tracking- oder Marketingdienste
+- Cookie-/Local-Storage-Namen, Anbieter, Zwecke und Laufzeiten
+- Tatsächliches Formular-Backend, Speicherort und Aufbewahrungsfrist
+- Newsletter-/Marketing-Systeme, falls tatsächlich vorhanden
+- Empfänger von Kontaktdaten und Auftragsverarbeiter
+- Internationale Datenübermittlungen und verwendete Garantien
+- Intern festgelegte Bearbeitungsfrist für DSGVO-Anfragen
+- Kontaktdaten für Datenschutzanfragen
 
 ## Phase 1 exit criteria
 
