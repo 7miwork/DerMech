@@ -93,7 +93,7 @@
             <div>
               <p class="footer-brand">DerMech Solution</p>
               <p data-en="Engineering Beyond Boundaries" data-de="Ingenieurskunst ohne Grenzen" data-zh="超越邊界的工程力量">Engineering Beyond Boundaries</p>
-              <p class="footer-tagline" data-en="German Engineering × Taiwanese Innovation" data-de="Deutsche Ingenieurskunst × Taiwanesische Innovation" data-zh="德國工程 × 台灣創新">German Engineering × Taiwanese Innovation</p>
+              <p class="footer-tagline" data-en="Swiss-Based Engineering × Industrial Innovation" data-de="Schweizer Engineering × Industrielle Innovation" data-zh="瑞士工程 × 工業創新">Swiss-Based Engineering × Industrial Innovation</p>
             </div>
             <nav aria-label="Footer navigation">
               <ul class="footer-links">
@@ -337,17 +337,22 @@
       // Validate
       let hasError = false;
       const requiredFields = form.querySelectorAll('[required]');
+      const language = localStorage.getItem('dermech-lang') || 'en';
 
       requiredFields.forEach(field => {
         if (!field.value.trim()) {
-          showError(field, field.dataset.en || 'This field is required');
+          showError(field, language === 'de'
+            ? 'Dieses Feld ist erforderlich'
+            : (language === 'zh' ? '此欄位為必填' : 'This field is required'));
           hasError = true;
         }
         // Email validation
         if (field.type === 'email' && field.value.trim()) {
           const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
           if (!emailRegex.test(field.value.trim())) {
-            showError(field, 'Please enter a valid email address');
+            showError(field, language === 'de'
+              ? 'Bitte geben Sie eine gültige E-Mail-Adresse ein'
+              : (language === 'zh' ? '請輸入有效的電子郵件地址' : 'Please enter a valid email address'));
             hasError = true;
           }
         }
@@ -359,7 +364,7 @@
       const submitButton = document.getElementById('send-btn');
       const formData = new FormData(form);
       submitButton.disabled = true;
-      submitButton.textContent = 'Sending...';
+      submitButton.textContent = language === 'de' ? 'Wird gesendet...' : (language === 'zh' ? '傳送中...' : 'Sending...');
       feedback.style.display = 'none';
 
       fetch('mail.php', {
@@ -374,21 +379,29 @@
         feedback.style.display = 'block';
         feedback.style.color = 'var(--color-accent)';
         feedback.style.border = '1px solid var(--color-accent)';
-        feedback.textContent = 'Message sent successfully. Your response arrangements will be confirmed.';
+        feedback.textContent = language === 'de'
+          ? 'Nachricht erfolgreich gesendet. Die Antwortvereinbarung wird abgestimmt.'
+          : (language === 'zh'
+            ? '訊息已成功送出。回覆安排將另行確認。'
+            : 'Message sent successfully. Your response arrangements will be confirmed.');
         feedback.setAttribute('role', 'status');
         feedback.setAttribute('aria-live', 'polite');
         form.reset();
-        submitButton.textContent = 'Message Sent';
+        submitButton.textContent = language === 'de' ? 'Nachricht gesendet' : (language === 'zh' ? '訊息已送出' : 'Message Sent');
       })
       .catch(() => {
         feedback.style.display = 'block';
         feedback.style.color = 'var(--color-error, #ff4444)';
         feedback.style.border = '1px solid var(--color-error, #ff4444)';
-        feedback.textContent = 'Failed to send. Please email us directly at info@dermech-etc.com';
+        feedback.textContent = language === 'de'
+          ? 'Versand fehlgeschlagen. Bitte schreiben Sie direkt an info@dermech-etc.com'
+          : (language === 'zh'
+            ? '傳送失敗。請直接寄信至 info@dermech-etc.com'
+            : 'Failed to send. Please email us directly at info@dermech-etc.com');
         feedback.setAttribute('role', 'alert');
         feedback.setAttribute('aria-live', 'assertive');
         submitButton.disabled = false;
-        submitButton.textContent = 'Send Message';
+        submitButton.textContent = language === 'de' ? 'Nachricht senden' : (language === 'zh' ? '送出訊息' : 'Send Message');
       });
     });
 

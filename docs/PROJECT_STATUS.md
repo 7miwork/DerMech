@@ -201,6 +201,18 @@ Die folgenden Angaben sind erforderlich, aber noch nicht belegt. Keine davon wur
 - Live production behavior, PHP mail delivery, browser rendering, and
   deployment remain outside the repository-only structural validation.
 
+## Phase 4 status
+
+- Homepage and shared-page styling use the navy, brass, warm off-white, neutral
+  grey, and charcoal visual foundation.
+- Homepage profile, feature, and industry grids have explicit tablet/mobile
+  fallbacks.
+- Google Fonts runtime requests were removed; the CSS now uses system font
+  stacks.
+- Public location statements describe DerMech as Swiss-based. No address,
+  registration data, VAT number, or legal entity details were invented.
+- Contact placeholders and submission feedback are available in EN/DE/zh-Hant.
+
 ## Phase 1 exit criteria
 
 Phase 1 is complete when this status document is reviewed and P0 content and legal placeholders are assigned verified owners. No website code changes are required for Phase 1.

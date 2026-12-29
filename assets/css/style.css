@@ -31,38 +31,38 @@ img {
 /* === CSS VARIABLES === */
 :root {
   /* Navigation — stays dark */
-  --nav-bg: #0F1923;
-  --nav-border: #1E3048;
-  --nav-text: #9BAFC4;
+  --nav-bg: #182631;
+  --nav-border: #314250;
+  --nav-text: #C3CDD3;
   --nav-text-active: #FFFFFF;
 
   /* Page backgrounds — all light */
-  --color-bg:        #FFFFFF;
-  --color-bg-alt:    #F5F7FA;
-  --color-bg-accent: #EEF2F7;
+  --color-bg:        #FFFDF8;
+  --color-bg-alt:    #F5F1E8;
+  --color-bg-accent: #EEE8DC;
 
   /* Text on light backgrounds */
-  --color-text-primary:   #bbcdd4d6;
-  --color-text-secondary: #bbcdd4d6;
-  --color-text-third:     #01425bd6;
-  --color-text-muted:     #8A9BAA;
+  --color-text-primary:   #182631;
+  --color-text-secondary: #314250;
+  --color-text-third:     #26343D;
+  --color-text-muted:     #67747C;
 
   /* Accent */
-  --color-accent:       #1A56DB;
-  --color-accent-hover: #1343B8;
-  --color-accent-tint:  #EEF3FC;
+  --color-accent:       #B08D57;
+  --color-accent-hover: #967445;
+  --color-accent-tint:  #F2EADF;
 
   /* Borders on light bg */
-  --color-border: #DDE3EA;
-  --color-border-strong: #B8C4CE;
+  --color-border: #D8D2C5;
+  --color-border-strong: #B8AE9B;
 
   /* Hero overlay — dark only behind text, not full section */
   --hero-overlay: rgba(10, 18, 28, 0.72);
 
   /* Fonts */
-  --font-display: 'Barlow', sans-serif;
-  --font-body:    'Inter', sans-serif;
-  --font-mono:    'JetBrains Mono', monospace;
+  --font-display: 'Arial', 'Helvetica Neue', sans-serif;
+  --font-body:    'Arial', 'Helvetica Neue', sans-serif;
+  --font-mono:    'Courier New', monospace;
 
   /* Layout */
   --max-width: 1280px;
@@ -129,6 +129,35 @@ p {
 
 /* === NAVIGATION === */
 
+.static-fallback-nav {
+  position: relative;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 0.75rem 1.5rem;
+  background: var(--nav-bg);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.static-fallback-nav a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.static-fallback-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem 1rem;
+  list-style: none;
+}
+
 .navbar {
   position: fixed;
   top: 0;
@@ -137,7 +166,7 @@ p {
   z-index: 1000;
   min-height: 96px;
   padding: 0.25em 0;
-  background: rgba(15, 25, 35, 0.97);
+  background: rgba(24, 38, 49, 0.97);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
   box-sizing: border-box;
@@ -179,7 +208,7 @@ p {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: #FFFFFF;
   white-space: nowrap;
   text-align: center;
 }
@@ -206,7 +235,7 @@ p {
   font-family: var(--font-body);
   font-size: 1.0rem;
   font-weight: 500;
-  color: var(--color-text-secondary);
+  color: var(--nav-text);
   text-decoration: none;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -232,7 +261,7 @@ p {
 }
 
 .lang-toggle {
-  background: rgb(10, 74, 10);
+  background: #182631;
   border: 1px solid var(--color-border);
   color: var(--color-text-secondary);
   font-family: var(--font-body);
@@ -300,7 +329,7 @@ p {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: #0F1923 !important;
+    background: #182631 !important;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -324,7 +353,7 @@ p {
   }
   .nav-links a:hover,
   .nav-links a.active {
-    color: #1A56DB;
+    color: #B08D57;
   }
   .nav-container {
     padding: 0 1.25rem;
@@ -360,7 +389,7 @@ p {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: #0F1923 !important;
+    background: #182631 !important;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -383,7 +412,7 @@ p {
   }
   .nav-links a:hover,
   .nav-links a.active {
-    color: #1A56DB;
+    color: #B08D57;
   }
   .nav-brand-text {
     font-size: 0.95rem;
@@ -398,21 +427,17 @@ p {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background-color: #0D1B2A;
+  background-color: #182631;
   overflow: hidden;
   padding: 100px 2rem 80px;
 }
 
-/* Subtle blue-tinted gradient overlay */
+/* Restrained solid hero treatment */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse 80% 70% at 50% 50%,
-    rgba(26, 86, 219, 0.08) 0%,
-    transparent 70%
-  );
+  background: rgba(24, 38, 49, 0.18);
   z-index: 0;
   pointer-events: none;
 }
@@ -849,7 +874,7 @@ footer .footer-copy,
 /* === SECTION COLOR SYSTEM === */
 /* Light sections — pure white */
 .section-light {
-  background-color: #FFFFFF;
+  background-color: #FFFDF8;
   color: var(--color-text-third);
   border-bottom: 1px solid var(--color-border);
 }
@@ -873,7 +898,7 @@ footer .footer-copy,
 
 /* Off-white sections — very light gray */
 .section-offwhite {
-  background-color: #FFFFFF;
+  background-color: #F5F1E8;
   color: var(--color-text-third);
   border-bottom: 1px solid var(--color-border);
 }
@@ -897,7 +922,7 @@ footer .footer-copy,
 
 /* Dark — ONLY used for hero sections */
 .section-dark {
-  background-color: #0D1B2A;
+  background-color: #182631;
   color: #FFFFFF;
 }
 
@@ -908,7 +933,7 @@ footer .footer-copy,
 }
 
 .section-dark p {
-  color: #9BAFC4;
+  color: #D5DEE3;
 }
 
 /* === HERO HEADLINE ACCENT BAR === */
@@ -1015,6 +1040,30 @@ footer .footer-copy,
   border-color: #DDE3EA;
 }
 
+.profile-intro,
+.feature-grid,
+.industry-grid {
+  display: grid;
+}
+
+.profile-intro {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4rem;
+  align-items: start;
+}
+
+.feature-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+}
+
+.industry-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 /* === CTA BANNER === */
 .cta-section,
 .cta-banner {
@@ -1039,6 +1088,17 @@ footer .footer-copy,
 
 /* === RESPONSIVE — TABLET (max 1024px) === */
 @media (max-width: 1024px) {
+  .profile-intro {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .profile-intro > [style*="writing-mode"] {
+    writing-mode: horizontal-tb !important;
+  }
+  .feature-grid,
+  .industry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .stats-bar {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1078,6 +1138,10 @@ footer .footer-copy,
 
 /* === RESPONSIVE — MOBILE (max 768px) === */
 @media (max-width: 768px) {
+  .feature-grid,
+  .industry-grid {
+    grid-template-columns: 1fr;
+  }
   .stats-bar {
     grid-template-columns: repeat(2, 1fr);
   }

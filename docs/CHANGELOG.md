@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Phase 4 - Website
+
+- Updated the visual foundation to the approved navy/brass/warm-off-white
+  palette and removed external Google Fonts loading.
+- Improved the homepage profile, feature, and industry grids for tablet/mobile
+  layouts.
+- Added Swiss-based positioning and replaced the former Germany/Taiwan location
+  statements without adding any address or legal entity data.
+- Made contact placeholders, validation, and submission feedback language-aware
+  in English, German, and Traditional Chinese.
+
 ### Phase 3 - Structure
 
 - Added English HTML fallbacks for main navigation and footer links on every
