@@ -1,0 +1,155 @@
+# DerMech Project Status
+
+## Scope and assumptions
+
+- **Audit scope:** Repository structure, static HTML/CSS/JavaScript, SEO metadata, language implementation, links, assets, responsiveness indicators, and deployment evidence.
+- **Phase:** 1 - Audit only. No website code was changed.
+- **Safe assumptions:** The repository is the source of truth for implementation and deployment evidence. The live domain and Notion page could not be accessed because DNS resolution failed in the audit environment.
+- **Notion:** `https://app.notion.com/9bdac39af03f418e847073a912b8d25d` could not be reached. No brand, CV, portfolio, confidentiality, architecture, or roadmap information was invented or imported.
+- **External live-site verification:** Not completed; the live domain reported DNS resolution failure. Local static-server HTTP checks passed, but they do not verify production hosting or DNS.
+
+## Executive summary
+
+The repository is a dependency-free static HTML/CSS/JavaScript site with 13 top-level HTML pages, one shared CSS file, and one shared JavaScript file. Internal relative links and referenced assets resolve locally. However, the audit identified several P0/P1 risks:
+
+1. No deployment workflow is present in `.github/workflows`, so GitHub Actions deployment could not be verified.
+2. Public case studies contain unverified customer, certification, metric, and commercial claims. They must be replaced or clearly relabeled as independent demonstration concepts.
+3. Legal and privacy pages contain placeholders and potentially over-specific claims that are not supported by repository evidence.
+4. Language switching is implemented through repeated `data-en` / `data-de` / `data-zh` attributes, but static metadata and several data attributes are incomplete or inconsistent.
+5. The documented brand and palette conflict with the implemented navy/blue/accent system.
+6. There is no portfolio structure for the requested nine demonstration projects.
+
+## Prioritised findings
+
+### P0 - Correct before public or production-facing changes
+
+| ID | Priority | Finding | Evidence / impact | Recommended action |
+|---|---|---|---|---|
+| P0-01 | P0 | Case studies may expose confidential or unverified project claims | `case-studies.html` names customer sectors and claims compliance, cost reduction, cycle time, payback, contracts, and supplier qualification. This conflicts with the instruction to publish independent demonstration concepts only. | Remove or clearly relabel all customer narratives. Replace with DM-ENG/DM-AUT/DM-SYS concepts; do not add employer/customer/spec/metric claims without evidence. |
+| P0-02 | P0 | Legal notice and privacy page contain placeholders | `legal.html` and `privacy.html` include `[PLACEHOLDER]` company, address, HRB, tax ID, managing-director, and court fields. | Complete only from verified public/legal information or remove unresolved fields. Do not publish invented data. |
+| P0-03 | P0 | Privacy/cookie claims are unsupported or potentially inaccurate | Pages make claims about Google Analytics, 26-month retention, 36-month form retention, server-log retention, GDPR safeguards, and cookie names. | Validate actual scripts and consent behavior. Add only exact, implemented tracking and retention details. |
+| P0-04 | P0 | Profile positioning conflicts with repository evidence | `index.html` and `about.html` describe a German team, 2024 founding, multinational employers, and several sectors in ways that do not match the requested Michael Lison profile. | Rewrite to the supplied Michael Lison profile and 20+ years scope without invented employers or results. |
+
+### P1 - High priority for structure, SEO, and maintainability
+
+| ID | Priority | Finding | Evidence / impact | Recommended action |
+|---|---|---|---|---|
+| P1-01 | P1 | GitHub Actions deployment is not verifiable | No `.github/workflows` files or workflow configuration are present. | Add or verify a static-site deployment workflow during Governance/Structure; do not deploy or merge without approval. |
+| P1-02 | P1 | No portfolio page or reusable project structure exists | `case-studies.html` is customer-narrative oriented. None of the nine DM project IDs are present. | Build an extendable portfolio template only after P0 content risk is resolved. |
+| P1-03 | P1 | Translation approach is duplicated across every HTML page | Shared JavaScript is present, but visible text is repeated through `data-en`, `data-de`, and `data-zh` attributes in 13 HTML files. | Introduce one maintainable shared translation data model or well-defined fragment strategy. |
+| P1-04 | P1 | Static HTML language metadata is incomplete | Each page starts with `lang="en"` and JavaScript changes it in-browser. Search engines and non-JS visitors can only see English, and alternate metadata is inconsistent. | Set document or route language metadata explicitly and add hreflang/canonical metadata for real EN/DE/zh-Hant routes or agreed single-page language strategy. |
+| P1-05 | P1 | Sitemap omits DE alternates and newer pages | Sitemap contains EN/zh-TW alternates but no DE. It does not include `resources.html`, `case-studies.html`, `faq.html`, `privacy.html`, `terms.html`, `cookies.html`, or `legal.html`. | Reconcile every public page and language variant in sitemap and internal navigation. |
+| P1-06 | P1 | Canonical and social metadata are absent from most pages | Local audit found no canonical link or Open Graph metadata on 12 pages. Only the homepage has JSON-LD. | Add consistent canonical, description, Open Graph, and locale metadata per page. |
+| P1-07 | P1 | Some translation attribute sets are incomplete | `privacy.html` has 10 incomplete trilingual tags; `terms.html` has 2; `cookies.html` has 3; `contact.html` has 1. | Audit and complete EN/DE/zh-Hant values, with Traditional Chinese and no Simplified Chinese. |
+| P1-08 | P1 | Brand implementation does not match the requested design tokens | README and CSS use German Blue `#1A56DB`; requested navy is `#182631` and brass is `#B08D57`. | Replace the palette in a later visual phase; preserve the existing static architecture until then. |
+| P1-09 | P1 | Duplicate/legacy content and files increase structural risk | `about_/about.html` is an incomplete duplicate-like page and `image/` duplicates assets by storing eight PNG files alongside `assets/img/`. | Determine usage, remove or redirect only after link/reference verification, and consolidate assets. |
+
+### P2 - Medium priority
+
+| ID | Priority | Finding | Evidence / impact | Recommended action |
+|---|---|---|---|---|
+| P2-01 | P2 | Contact form has both inline and shared JavaScript behavior | `contact.html` has a direct fetch implementation while `main.js` also contains a generic contact-form handler. Deployment depends on PHP mail support. | Consolidate behavior and verify server runtime, CORS, spam control, and mail delivery. |
+| P2-02 | P2 | Static form success behavior can be misleading | The generic handler shows success without network submission; the inline implementation can send through `mail.php`. | Ensure only verified delivery produces success. |
+| P2-03 | P2 | Resources contain placeholder-style/download-like links | Several `href="#"` resources and newsletter actions do not lead to real documents or services. | Replace or mark unavailable items only after approved content is available. |
+| P2-04 | P2 | Accessibility metadata needs a page-by-page audit | All local images have alt attributes in the top-level HTML scan, but navigation button names and form placeholders need consistent translated labels and live feedback needs ARIA. | Add accessible names, labels, status messages, skip links, and keyboard checks. |
+| P2-05 | P2 | CSS has extensive inline layout styling and repeated overrides | The site uses 30+ inline style regions and a large shared stylesheet with repeated media rules. | Consolidate only after structure and content decisions are stable. |
+| P2-06 | P2 | Performance can be improved | The repository is 4.7 MB; large JPG/PNG assets are around 176-332 KB each and Google Fonts is an external runtime dependency. | Convert/responsive-size images, retain only needed assets, and avoid framework/dependency additions. |
+| P2-07 | P2 | README is outdated and overstates implementation | README describes bilingual EN/ZH rather than EN/DE/zh-Hant and lists only six pages. It also describes blue brand and six-page structure. | Update in Governance and keep deployment/test instructions accurate. |
+
+### P3 - Future cleanup
+
+| ID | Priority | Finding | Evidence / impact | Recommended action |
+|---|---|---|---|---|
+| P3-01 | P3 | `_seo_helper.py` contains Windows-only placeholder logic | The script uses a fixed `Z:\Codes\DerMech` path and is mostly not implemented. | Replace or remove when SEO automation is needed. |
+| P3-02 | P3 | Robots.txt blocks `/*.txt$`, and the sitemap is allowed explicitly | This block is broad enough to warrant inspection in production; robots.txt should be validated with real deployment paths. | Review after deployment configuration is known. |
+| P3-03 | P3 | Copyright year and repeated footer text are stale | Footers use 2024 in the repository. | Update only as part of approved content refresh. |
+
+## Repository structure
+
+```text
+13 top-level HTML pages
+1 shared CSS file: assets/css/style.css
+1 shared JavaScript file: assets/js/main.js
+1 PHP form endpoint: mail.php
+sitemap.xml and robots.txt
+assets/img/ with 10 image files
+image/ with 8 additional PNG files
+about_/about.html as a separate duplicate-like content path
+No package manifest or build configuration
+No .github/workflows directory
+No docs/ directory before this audit
+```
+
+## Language audit
+
+- HTML files declare `lang="en"` as static document language.
+- JavaScript switches runtime language with `en`, `de`, and `zh-Hant` while storing `dermech-lang`.
+- The Chinese variant uses Traditional Chinese attributes in the repository; no Simplified Chinese markers were found in the scanned text.
+- Missing static hreflang, canonical, and route-level metadata prevent search engines and crawlers from treating the languages as equivalent or separate implementations.
+- Automated tag scan found zero missing trilingual tags in 10 of 13 top-level HTML pages, with remaining findings in `privacy.html`, `terms.html`, `cookies.html`, and `contact.html`.
+
+## SEO audit
+
+- All 13 top-level pages contain a description meta element.
+- No page-level canonical link was found.
+- No Open Graph metadata was found in the top-level HTML scan.
+- Only `index.html` has a JSON-LD block.
+- `sitemap.xml` has stale `2024-12-01` last-modified values and missing public pages.
+- Internal relative page links resolve in the repository.
+- `href="#"` placeholders exist on resources and navigation-like controls.
+
+## Accessibility and responsiveness
+
+- The top-level HTML scan found no images without `alt` attributes.
+- CSS includes breakpoints at 1024 px, 768 px, and 375 px, plus reduced-motion handling.
+- Mobile navigation, keyboard Escape handling, focus states, and reduced motion are present.
+- Translation placeholders are not consistently supplied for forms.
+- Page semantics and ARIA/status behavior require a browser-level audit; it was not possible to run this against the live domain.
+
+## Performance and assets
+
+- Repository size is approximately 4.7 MB.
+- Asset directories are approximately 2.2 MB combined.
+- Individual JPG assets range from approximately 176 KB to 332 KB.
+- Eight PNG files also exist under `image/` in addition to the `assets/img/` asset set.
+- Google Fonts is loaded externally and may delay text rendering or count as a third-party network dependency.
+
+## Broken links and local HTTP verification
+
+- Repository-relative link scan: no missing top-level HTML targets or CSS/JS/image targets were found.
+- Local HTTP server returned `200` for all 13 top-level HTML pages, `robots.txt`, `sitemap.xml`, shared CSS, and shared JavaScript.
+- This check did not verify external links, because public DNS/network access was unavailable.
+- External domain and Notion access could not be tested.
+
+## Deployment evidence
+
+- No GitHub Actions workflow is present in the repository.
+- README provides no build/deployment command.
+- The repository contains static files plus a PHP mail endpoint, but the hosting/runtime that executes PHP is not documented.
+- The live domain could not be resolved in the audit environment.
+
+## Verification run
+
+The following checks were actually run:
+
+- `git status --short --branch`
+- Top-level and tracked-file inventory
+- Repository-relative link and asset existence scan
+- Trilingual attribute completeness scan
+- Sitemap, robots.txt, README, CSS, JavaScript, PHP, and representative page reads
+- Local `python3 -m http.server` run on port 4173
+- HTTP `200` checks for pages and key assets
+- Repository size and asset-size scan
+- DNS/unreachable live-domain and Notion fetch attempt
+
+## Open problems
+
+- Live production deployment and GitHub Actions workflow cannot be verified.
+- Notion source content could not be accessed, so no profile, confidentiality, architecture, roadmap, or portfolio details were imported.
+- The live domain could not be browser-tested for DNS, TLS, redirects, headers, or visual responsiveness.
+- Browser automation was not used for visual, keyboard, or accessibility testing in this phase.
+- A repository owner must approve replacement of unsupported customer claims and provide verified legal/profile data.
+
+## Phase 1 exit criteria
+
+Phase 1 is complete when this status document is reviewed and P0 content and legal placeholders are assigned verified owners. No website code changes are required for Phase 1.
