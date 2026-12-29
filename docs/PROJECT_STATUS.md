@@ -191,6 +191,11 @@ Die folgenden Angaben sind erforderlich, aber noch nicht belegt. Keine davon wur
   and submits to `mail.php` through `fetch`.
 - Remaining incomplete trilingual attribute sets in the audited top-level pages
   have been completed.
+- Static HTML fallbacks for the main navigation and footer are present on every
+  public page; JavaScript enhances those elements when available.
+- Unsupported certification, standards-compliance, multinational-experience,
+  team, coaching, mentoring, competition, and education-initiative claims have
+  been removed or neutralized where identified.
 - The duplicate `image/` asset directory, `about_/about.html`, and obsolete
   `_seo_helper.py` have been removed.
 - Live production behavior, PHP mail delivery, browser rendering, and

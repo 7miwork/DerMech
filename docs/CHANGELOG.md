@@ -4,6 +4,13 @@
 
 ### Phase 3 - Structure
 
+- Added English HTML fallbacks for main navigation and footer links on every
+  public page so core navigation remains available without JavaScript.
+- Neutralized unsupported certification, standards-compliance, and
+  multinational-experience wording across EN/DE/zh-Hant.
+- Removed unverified team, coaching, mentoring, competition, and education
+  initiative claims from `about.html`.
+
 - Added shared navigation and footer rendering in `assets/js/main.js`.
 - Replaced repeated page-level navigation and footer markup with `#site-header`
   and `#site-footer` placeholders across public HTML pages.
