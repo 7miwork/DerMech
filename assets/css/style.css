@@ -1142,6 +1142,14 @@ footer .footer-copy,
   }
 }
 
+/* Desktop: hide duplicate brand text — logo carries the name (alt="DerMech Solution Logo").
+   Keeps nav-right inside nav-container at 1024/1280/1440/1920px. */
+@media (min-width: 1025px) {
+  .nav-brand-text {
+    display: none;
+  }
+}
+
 /* === RESPONSIVE — MOBILE (max 768px) === */
 @media (max-width: 768px) {
   .feature-grid,
