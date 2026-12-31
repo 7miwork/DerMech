@@ -60,7 +60,12 @@ Every portfolio concept must remain explicitly independent until separate author
 
 ## Build and deployment
 
-There is currently no package manifest, build step, or verified GitHub Actions deployment workflow. Serve the repository with any static server. PHP form behavior requires host support and is not verified by static HTTP checks.
+There is currently no package manifest or build step. GitHub reports successful
+Pages build-and-deploy runs, but no workflow definition is committed here. The
+public domain responds from Hostinger/LiteSpeed; the connection between the
+repository, Pages runs, and production deployment is unverified. Serve the
+repository with any static server. PHP form behavior requires host support and
+mail delivery has not been verified.
 
 ## Governance boundaries
 
