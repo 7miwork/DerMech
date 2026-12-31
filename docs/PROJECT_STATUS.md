@@ -212,6 +212,13 @@ Die folgenden Angaben sind erforderlich, aber noch nicht belegt. Keine davon wur
 - Public location statements describe DerMech as Swiss-based. No address,
   registration data, VAT number, or legal entity details were invented.
 - Contact placeholders and submission feedback are available in EN/DE/zh-Hant.
+- Section 7 responsive fixes were checked in a local browser at 390, 1024, 1280,
+  and 1440 px in EN/DE/zh-Hant; the header control stayed in bounds and the
+  homepage had no horizontal page overflow.
+- The unsupported fixed industry-count statement was removed from the FAQ, and
+  the legal phone number remains a neutral, non-clickable placeholder.
+- The supplied Notion URL returned HTTP 404 during this run; no content was
+  sourced from it.
 
 ## Phase 1 exit criteria
 

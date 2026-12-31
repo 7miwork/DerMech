@@ -4,6 +4,11 @@
 
 ### Phase 4 - Website
 
+- Closed the remaining Section 7 fixes: stacked homepage stats on narrow screens,
+  removed the unsupported fixed industry-count claim from the FAQ in all
+  languages, and prevented long German homepage text from causing mobile
+  overflow. Verified the header and neutral phone placeholder at the requested
+  viewport sizes.
 - Updated the visual foundation to the approved navy/brass/warm-off-white
   palette and removed external Google Fonts loading.
 - Improved the homepage profile, feature, and industry grids for tablet/mobile
