@@ -28,7 +28,7 @@ The repository is a dependency-free static HTML/CSS/JavaScript site with 13 top-
 | P0-01 | P0 | Customer project claims removed | `case-studies.html` previously contained customer sectors and unverified metrics. It now lists only the nine explicitly identified independent demonstration concepts and no customer claims or performance numbers. | Keep future portfolio entries clearly labelled as independent concepts until verified project authorization exists. |
 | P0-02 | P0 | Legal notice and privacy page contain placeholders | `legal.html` and `privacy.html` include unresolved legal fields. | Do not add these fields until the owner provides verified values; the required input is listed below. |
 | P0-03 | P0 | Unverified analytics, retention, and cookie claims removed | The repository did not verify Google Analytics, hosting retention, consent, or the previously named cookies. Unsupported values have been removed or marked for verification. | Add only exact production configuration and retention details confirmed by the owner/provider. |
-| P0-04 | P0 | Profile positioning conflicts with repository evidence | `index.html` and `about.html` previously described a team, founding date, employers, and sectors inconsistently. | The supplied Michael Lison profile and 20+ years scope are now used without employer or result claims. |
+| P0-04 | P0 | Profile positioning conflicts with repository evidence | `index.html` and `about.html` previously described a team, founding date, employers, and sectors inconsistently. | The supplied DerMech profile and 20+ years scope are now used without employer or result claims. |
 
 ### P1 - High priority for structure, SEO, and maintainability
 
@@ -212,6 +212,13 @@ Die folgenden Angaben sind erforderlich, aber noch nicht belegt. Keine davon wur
 - Public location statements describe DerMech as Swiss-based. No address,
   registration data, VAT number, or legal entity details were invented.
 - Contact placeholders and submission feedback are available in EN/DE/zh-Hant.
+- Section 7 responsive fixes were checked in a local browser at 390, 1024, 1280,
+  and 1440 px in EN/DE/zh-Hant; the header control stayed in bounds and the
+  homepage had no horizontal page overflow.
+- The unsupported fixed industry-count statement was removed from the FAQ, and
+  the legal phone number remains a neutral, non-clickable placeholder.
+- The supplied Notion URL returned HTTP 404 during this run; no content was
+  sourced from it.
 
 ## Phase 1 exit criteria
 

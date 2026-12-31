@@ -1645,6 +1645,59 @@ footer .footer-copy,
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 480px) {
+  .stats-bar {
+    grid-template-columns: 1fr;
+    padding: 2rem 1rem;
+  }
+
+  .stats-bar .stat-item {
+    padding: 1rem 0;
+  }
+
+  .brand-ticker {
+    display: block;
+    white-space: normal;
+  }
+
+  .ticker-content,
+  .brand-ticker-text {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    white-space: normal;
+  }
+
+  .ticker-content > span,
+  .brand-ticker-text > span {
+    white-space: normal;
+  }
+
+  .card-grid,
+  .section-offwhite .card-grid {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-grid > .card,
+  .section-offwhite .card-grid > .card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .card-grid .card h3,
+  .card-grid .card p,
+  .section-offwhite .card-grid .card h3,
+  .section-offwhite .card-grid .card p {
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (min-width: 1025px) {
   .nav-logo { height: 56px; }
   .nav-container { gap: .75rem; padding: 0 1rem; }

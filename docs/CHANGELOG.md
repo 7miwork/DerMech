@@ -4,6 +4,11 @@
 
 ### Phase 4 - Website
 
+- Closed the remaining Section 7 fixes: stacked homepage stats on narrow screens,
+  removed the unsupported fixed industry-count claim from the FAQ in all
+  languages, and prevented long German homepage text from causing mobile
+  overflow. Verified the header and neutral phone placeholder at the requested
+  viewport sizes.
 - Updated the visual foundation to the approved navy/brass/warm-off-white
   palette and removed external Google Fonts loading.
 - Improved the homepage profile, feature, and industry grids for tablet/mobile
@@ -46,7 +51,7 @@
 - Removed the Notion URL from the audit record.
 - Removed unverified customer case studies and metrics from `case-studies.html`.
 - Replaced all nine former customer-narrative areas with clearly independent DM-ENG/DM-AUT/DM-SYS demonstration concepts.
-- Replaced conflicting team/profile copy with the supplied Michael Lison profile in English, German, and Traditional Chinese.
+- Replaced conflicting team/profile copy with the supplied DerMech profile in English, German, and Traditional Chinese.
 - Removed unsupported analytics, cookie, retention, response-time, payment, and performance claims across the relevant pages.
 - Added a verified-input list for Impressum and Datenschutz to `docs/PROJECT_STATUS.md`.
 - Performed local HTTP checks for pages and key assets; all tested repository paths returned `200`.
