@@ -70,7 +70,11 @@ The PHP contact endpoint requires a PHP-capable host. Static local serving does 
 
 ## Deployment
 
-Production deployment is not currently documented or verified. No GitHub Actions workflow is present in the repository.
+Production deployment is not documented or verified. GitHub reports successful
+Pages build-and-deploy runs, but this repository contains no workflow definition.
+The public domain currently responds from Hostinger/LiteSpeed; the relationship
+between the repository, those Pages runs, and the production deployment has not
+been verified.
 
 ## Brand
 

@@ -223,3 +223,28 @@ Die folgenden Angaben sind erforderlich, aber noch nicht belegt. Keine davon wur
 ## Phase 1 exit criteria
 
 Phase 1 is complete when this status document is reviewed and P0 content and legal placeholders are assigned verified owners. No website code changes are required for Phase 1.
+
+## Live follow-up - 2027-01-01
+
+- The production domain and its contact, legal, privacy, sitemap, and robots
+  endpoints returned HTTP 200 during an external check. Response headers
+  identify Hostinger/LiteSpeed. This confirms reachability, not form delivery
+  or the deployment path.
+- The current GitHub `main` tree is the static HTML/CSS/JavaScript/PHP site
+  represented by this repository. GitHub reports successful Pages
+  build-and-deploy runs, but no workflow definition is committed here and the
+  live Hostinger deployment is not linked to those runs by repository evidence.
+- The legal notice and privacy policy remain blocked on owner-verified entity,
+  registration, address, controller, hosting, and data-retention details.
+  No legal facts or personal names were added.
+- Contact input is now bounded and validated server-side before being used in
+  mail headers. The automatic confirmation no longer promises a fixed response
+  time. Actual PHP mail delivery, anti-spam controls, and hosting configuration
+  still require production verification.
+- All 13 public HTML pages now have explicit English description content,
+  canonical URLs, and basic Open Graph metadata. The sitemap lists all 13
+  public pages without stale `lastmod` values or same-URL language alternates.
+  Search indexing of German and Traditional Chinese remains unresolved because
+  those translations do not have distinct URLs.
+- The target customer, region, and primary entry offer still require owner
+  confirmation before the marketing position or calls to action are changed.

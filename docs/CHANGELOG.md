@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Live follow-up - 2027-01-01
+
+- Confirmed the current GitHub `main` source corresponds to the live static site
+  and preserved a separate working branch for these changes.
+- Bounded and validated contact form input before mail handling and removed the
+  unverified 24-business-hour response promise from the automatic email.
+- Added English description content, canonical URLs, and Open Graph metadata to
+  all public pages; expanded the sitemap to all 13 pages without stale dates or
+  invalid same-URL language alternates.
+- Recorded current live-host and deployment evidence and retained legal and
+  positioning items as blocked pending verified owner information.
+
 ### Phase 4 - Website
 
 - Closed the remaining Section 7 fixes: stacked homepage stats on narrow screens,
