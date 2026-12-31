@@ -1136,6 +1136,12 @@ footer .footer-copy,
   }
 }
 
+@media (max-width: 1280px) {
+  .nav-container {
+    padding: 0 1.5rem;
+  }
+}
+
 /* === RESPONSIVE — MOBILE (max 768px) === */
 @media (max-width: 768px) {
   .feature-grid,
@@ -1148,6 +1154,7 @@ footer .footer-copy,
   .stat-item {
     border-right: none;
     border-bottom: 1px solid var(--color-border);
+    padding: 0 1rem;
   }
   .stat-item:last-child {
     border-bottom: none;
@@ -1200,6 +1207,9 @@ footer .footer-copy,
 @media (max-width: 375px) {
   .nav-brand-text {
     display: none;
+  }
+  .stats-bar {
+    grid-template-columns: 1fr;
   }
   .hero h1 {
     font-size: 1.75rem;
