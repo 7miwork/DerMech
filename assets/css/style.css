@@ -1645,3 +1645,9 @@ footer .footer-copy,
     grid-template-columns: 1fr;
   }
 }
+@media (min-width: 1025px) {
+  .nav-logo { height: 56px; }
+  .nav-container { gap: .75rem; padding: 0 1rem; }
+  .nav-links { gap: .75rem; }
+  .nav-links a { font-size: .85rem; letter-spacing: 0; white-space: nowrap; }
+}
