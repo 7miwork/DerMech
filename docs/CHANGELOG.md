@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Legal updates - 2027-01-02
+
+- Replaced Swiss and unregistered-entity claims with the supplied formation
+  status and planned Taiwan headquarters in EN/DE/zh-Hant content.
+- Removed registration, tax, responsible-person, street-address, and phone
+  placeholders; no unknown name or legal entity details were invented.
+- Removed TMG and Swiss references, omitted governing law and venue, and
+  rewrote privacy and cookie text around the form, browser storage, and
+  unverified hosting/mail configuration.
+- Added Taiwan privacy-law and GDPR questions for jurisdiction-specific legal
+  review.
+
 ### Live follow-up - 2027-01-01
 
 - Confirmed the current GitHub `main` source corresponds to the live static site

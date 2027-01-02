@@ -3,7 +3,7 @@
 ## Scope and assumptions
 
 - **Audit scope:** Repository structure, static HTML/CSS/JavaScript, SEO metadata, language implementation, links, assets, responsiveness indicators, and deployment evidence.
-- **Phase:** 1 - Audit only. No website code was changed.
+- **Phase:** 1 - Legal content updates. Public legal copy was revised; legal review and production configuration checks remain open.
 - **Safe assumptions:** The repository is the source of truth for implementation and deployment evidence. The live domain and Notion page could not be accessed because DNS resolution failed in the audit environment.
 - **Notion:** Could not be reached in the audit environment. No brand, CV, portfolio, confidentiality, architecture, or roadmap information was invented or imported.
 - **External live-site verification:** Not completed; the live domain reported DNS resolution failure. Local static-server HTTP checks passed, but they do not verify production hosting or DNS.
@@ -14,7 +14,7 @@ The repository is a dependency-free static HTML/CSS/JavaScript site with 13 top-
 
 1. No deployment workflow is present in `.github/workflows`, so GitHub Actions deployment could not be verified.
 2. Public case studies contain unverified customer, certification, metric, and commercial claims. They must be replaced or clearly relabeled as independent demonstration concepts.
-3. Legal and privacy pages contain placeholders and potentially over-specific claims that are not supported by repository evidence.
+3. Legal and privacy copy now describes DerMech Solution as in formation, with planned headquarters in Taiwan. The responsible person's public name and several production data-processing details remain unconfirmed, and the text requires jurisdiction-specific legal review.
 4. Language switching is implemented through repeated `data-en` / `data-de` / `data-zh` attributes, but static metadata and several data attributes are incomplete or inconsistent.
 5. The documented brand and palette conflict with the implemented navy/blue/accent system.
 6. There is no portfolio structure for the requested nine demonstration projects.
@@ -26,7 +26,7 @@ The repository is a dependency-free static HTML/CSS/JavaScript site with 13 top-
 | ID | Priority | Finding | Evidence / impact | Recommended action |
 |---|---|---|---|---|
 | P0-01 | P0 | Customer project claims removed | `case-studies.html` previously contained customer sectors and unverified metrics. It now lists only the nine explicitly identified independent demonstration concepts and no customer claims or performance numbers. | Keep future portfolio entries clearly labelled as independent concepts until verified project authorization exists. |
-| P0-02 | P0 | Legal notice and privacy page contain placeholders | `legal.html` and `privacy.html` include unresolved legal fields. | Do not add these fields until the owner provides verified values; the required input is listed below. |
+| P0-02 | P0 | Legal status and privacy disclosures need legal review | DerMech Solution is not registered; Taiwan is a planned headquarters. No responsible person's name, address, or phone is published. | Confirm the accountable person and review Taiwan disclosure duties, privacy notices, and GDPR applicability before relying on the public legal copy. |
 | P0-03 | P0 | Unverified analytics, retention, and cookie claims removed | The repository did not verify Google Analytics, hosting retention, consent, or the previously named cookies. Unsupported values have been removed or marked for verification. | Add only exact production configuration and retention details confirmed by the owner/provider. |
 | P0-04 | P0 | Profile positioning conflicts with repository evidence | `index.html` and `about.html` previously described a team, founding date, employers, and sectors inconsistently. | The supplied DerMech profile and 20+ years scope are now used without employer or result claims. |
 
@@ -148,38 +148,32 @@ The following checks were actually run:
 - Notion source content could not be accessed, so no profile, confidentiality, architecture, roadmap, or portfolio details were imported.
 - The live domain could not be browser-tested for DNS, TLS, redirects, headers, or visual responsiveness.
 - Browser automation was not used for visual, keyboard, or accessibility testing in this phase.
-- A repository owner must approve replacement of unsupported customer claims and provide verified legal/profile data.
+- A legal review must confirm the applicable privacy and website disclosure duties, the responsible person's identity, and the production hosting/mail configuration before the public legal text is relied upon.
 
-## Angaben benötigt für Impressum und Datenschutz
+## Juristische Prüfung erforderlich
 
-Die folgenden Angaben sind erforderlich, aber noch nicht belegt. Keine davon wurde ergänzt oder erfunden:
+Keine Rechtsberatung. Vor einer Veröffentlichung oder Verwendung der Rechtstexte sollte eine in Taiwan und Datenschutzrecht qualifizierte juristische Fachperson mindestens Folgendes prüfen:
 
-### Impressum
-- Vollständiger, öffentlich verwendbarer Name des Verantwortlichen oder Unternehmens
-- Rechtsform
-- Handelsregistergericht
-- Handelsregisternummer / HRB
-- Umsatzsteuer-Identifikationsnummer
-- Vollständige Anschrift: Straße, Hausnummer, Postleitzahl, Ort, Land
-- Name der vertretungsberechtigten Person
-- Funktion der vertretungsberechtigten Person
-- Telefonnummer, falls eine solche veröffentlicht werden soll
-- Zuständige Berufskammer oder Aufsichtsbehörde, sofern anwendbar
-- Berufsausübungsregelungen oder -bezeichnung, sofern anwendbar
-- Zuständiges Gericht, sofern für AGB ein Gerichtsstand angegeben werden soll
+### Taiwan Personal Data Protection Act
+- Anwendbarkeit des Gesetzes auf das Vorhaben und die tatsächliche verantwortliche Person, insbesondere vor formeller Registrierung.
+- Erforderliche Identifikations- und Kontaktangaben, Verarbeitungszwecke, Datenkategorien, Rechtsgrundlagen und Betroffenenhinweise.
+- Rechte und Verfahren für Auskunft, Berichtigung, Löschung, Einschränkung oder Widerspruch sowie Fristen und Kontaktweg.
+- Hosting-, E-Mail- und sonstige Auftragsverarbeiter: Datenstandorte, grenzüberschreitende Übermittlungen, Vertragsbedingungen und Sicherheitsmaßnahmen.
+- Aufbewahrungsfristen, Löschkonzept, Datensicherheit und Vorgehen bei Datenschutzvorfällen.
 
-### Datenschutz
-- Verantwortlicher / Name und Anschrift des Datenschutzbeauftragten, falls vorhanden
-- Tatsächlicher Hosting-Anbieter
-- Server-Standort / Region und tatsächliche Log-Retention
-- Tatsächlich eingesetzte Analyse-, Tracking- oder Marketingdienste
-- Cookie-/Local-Storage-Namen, Anbieter, Zwecke und Laufzeiten
-- Tatsächliches Formular-Backend, Speicherort und Aufbewahrungsfrist
-- Newsletter-/Marketing-Systeme, falls tatsächlich vorhanden
-- Empfänger von Kontaktdaten und Auftragsverarbeiter
-- Internationale Datenübermittlungen und verwendete Garantien
-- Intern festgelegte Bearbeitungsfrist für DSGVO-Anfragen
-- Kontaktdaten für Datenschutzanfragen
+### DSGVO
+- Ob Artikel 3 DSGVO durch Tätigkeiten in der EU/im EWR, gezielte Angebote oder Verhaltensbeobachtung greift.
+- Identität und Kontaktdaten des Verantwortlichen sowie gegebenenfalls Datenschutzbeauftragter oder EU-Vertreter.
+- Rechtsgrundlagen, Pflichtangaben der Datenschutzhinweise, Betroffenenrechte und Bearbeitungsfristen.
+- Drittlandübermittlungen zwischen Taiwan, EU/EWR und Hosting-/E-Mail-Anbietern einschließlich erforderlicher Garantien.
+- Cookies und lokale Speicherung, insbesondere ob Einwilligung oder zusätzliche Hinweise nötig sind, falls Produktion oder Hosting zusätzliche Technologien einsetzen.
+- Aufbewahrung, Sicherheit, Auftragsverarbeitung und Meldepflichten bei Datenschutzverletzungen.
+
+### Rechtstexte und Geschäftsbetrieb
+- Welche natürlichen oder juristischen Personen vor und nach einer Registrierung Vertragspartner sein dürfen und wie Entwürfe gekennzeichnet werden müssen.
+- Erforderliche Anbieter-/Kontaktinformationen in Taiwan und in den tatsächlich bedienten Märkten.
+- AGB-Entwurf: Vertragspartei, Leistungsumfang, Zahlung, Haftung, Verbraucherregeln und Durchsetzbarkeit. Anwendbares Recht und Gerichtsstand bleiben bis zur Beratung offen.
+- Tatsächliche Hosting- und Mail-Konfiguration, Server-/Postfach-Aufbewahrung sowie etwaige Produktionsintegrationen.
 
 ## Phase 3 status
 
@@ -209,20 +203,21 @@ Die folgenden Angaben sind erforderlich, aber noch nicht belegt. Keine davon wur
   fallbacks.
 - Google Fonts runtime requests were removed; the CSS now uses system font
   stacks.
-- Public location statements describe DerMech as Swiss-based. No address,
-  registration data, VAT number, or legal entity details were invented.
+- Public identity statements now describe DerMech Solution as in formation,
+  with planned headquarters in Taiwan. No registered entity, address,
+  tax number, or responsible person's name is asserted.
 - Contact placeholders and submission feedback are available in EN/DE/zh-Hant.
 - Section 7 responsive fixes were checked in a local browser at 390, 1024, 1280,
   and 1440 px in EN/DE/zh-Hant; the header control stayed in bounds and the
   homepage had no horizontal page overflow.
-- The unsupported fixed industry-count statement was removed from the FAQ, and
-  the legal phone number remains a neutral, non-clickable placeholder.
+- The unsupported fixed industry-count statement was removed from the FAQ.
+  The legal pages no longer publish a phone number or street address.
 - The supplied Notion URL returned HTTP 404 during this run; no content was
   sourced from it.
 
 ## Phase 1 exit criteria
 
-Phase 1 is complete when this status document is reviewed and P0 content and legal placeholders are assigned verified owners. No website code changes are required for Phase 1.
+Phase 1 content updates are recorded. The legal copy remains subject to the review checklist above; no governing law or court venue is stated.
 
 ## Live follow-up - 2027-01-01
 
@@ -234,9 +229,10 @@ Phase 1 is complete when this status document is reviewed and P0 content and leg
   represented by this repository. GitHub reports successful Pages
   build-and-deploy runs, but no workflow definition is committed here and the
   live Hostinger deployment is not linked to those runs by repository evidence.
-- The legal notice and privacy policy remain blocked on owner-verified entity,
-  registration, address, controller, hosting, and data-retention details.
-  No legal facts or personal names were added.
+- The legal notice and privacy information now reflect the supplied formation
+  status and planned Taiwan headquarters. The responsible person's public name,
+  legal controller identity, hosting details, and data-retention periods remain
+  unconfirmed and require legal/operational review.
 - Contact input is now bounded and validated server-side before being used in
   mail headers. The automatic confirmation no longer promises a fixed response
   time. Actual PHP mail delivery, anti-spam controls, and hosting configuration

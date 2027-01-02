@@ -13,7 +13,7 @@
       resources: 'Resources',
       contact: 'Contact',
       legal: 'Legal',
-      legalNotice: 'Legal Notice',
+      legalNotice: 'Website Information',
       privacy: 'Privacy Policy',
       terms: 'Terms & Conditions',
       cookies: 'Cookie Policy',
@@ -29,7 +29,7 @@
       resources: 'Ressourcen',
       contact: 'Kontakt',
       legal: 'Rechtliches',
-      legalNotice: 'Impressum',
+      legalNotice: 'Website-Informationen',
       privacy: 'Datenschutzerklärung',
       terms: 'AGB',
       cookies: 'Cookie-Richtlinie',
@@ -45,7 +45,7 @@
       resources: '資源中心',
       contact: '聯絡我們',
       legal: '法律',
-      legalNotice: '法律聲明',
+      legalNotice: '網站資訊',
       privacy: '隱私權政策',
       terms: '條款與條件',
       cookies: 'Cookie 政策',
@@ -93,7 +93,7 @@
             <div>
               <p class="footer-brand">DerMech Solution</p>
               <p data-en="Engineering Beyond Boundaries" data-de="Ingenieurskunst ohne Grenzen" data-zh="超越邊界的工程力量">Engineering Beyond Boundaries</p>
-              <p class="footer-tagline" data-en="Swiss-Based Engineering × Industrial Innovation" data-de="Schweizer Engineering × Industrielle Innovation" data-zh="瑞士工程 × 工業創新">Swiss-Based Engineering × Industrial Innovation</p>
+              <p class="footer-tagline" data-en="DerMech Solution (in formation), planned headquarters: Taiwan" data-de="DerMech Solution (in Gründung), geplanter Hauptsitz: Taiwan" data-zh="DerMech Solution（籌備中），預定總部：台灣">DerMech Solution (in formation), planned headquarters: Taiwan</p>
             </div>
             <nav aria-label="Footer navigation">
               <ul class="footer-links">
@@ -111,7 +111,6 @@
               <ul style="list-style: none; margin-top: 1rem;">
                 <li><a href="legal.html" data-i18n="legalNotice">Legal Notice</a></li>
                 <li><a href="privacy.html" data-i18n="privacy">Privacy Policy</a></li>
-                <li><a href="terms.html" data-i18n="terms">Terms &amp; Conditions</a></li>
                 <li><a href="cookies.html" data-i18n="cookies">Cookie Policy</a></li>
                 <li><a href="faq.html" data-i18n="faq">FAQ</a></li>
               </ul>

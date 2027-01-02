@@ -1,6 +1,6 @@
 # DerMech Solution
 
-Static public website for DerMech Solution, an engineering and technology consultancy led by DerMech, Senior Engineering Project Manager for industrial automation, semiconductor equipment, engineering design, and system integration.
+Static public website for DerMech Solution, an engineering initiative in formation with planned headquarters in Taiwan. Its focus includes industrial automation, semiconductor equipment, engineering design, and system integration.
 
 **Claims:** German Engineering · Industrial Technology · System Integration · Engineering Beyond Boundaries
 
