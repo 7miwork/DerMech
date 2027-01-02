@@ -108,6 +108,10 @@
         <!-- Right: Contact Form -->
         <div>
           <form id="contact-form" class="reveal" style="padding: 2rem; background: var(--color-surface); border: 1px solid var(--color-border);">
+            <div style="position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true">
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
             <div class="form-group">
               <label for="name" data-en="Name" data-de="Name" data-zh="姓名">Name</label>
               <input type="text" id="name" name="name" maxlength="200" required placeholder="Your full name" data-en="Your full name" data-de="Ihr vollständiger Name" data-zh="您的完整姓名">
